@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Track & Tackle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f2f7f5;
+      color: #333;
+    }
+
+    header {
+      background-color: #2f80ed;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 15px 0;
+    }
+
+    nav button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #27ae60;
+      color: white;
+    }
+
+    nav button:hover {
+      background-color: #219150;
+    }
+
+    section {
+      display: none;
+      padding: 20px;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    .map {
+      background-color: #ddd;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #e0e0e0;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Track & Tackle</h1>
+  <p>Find fishing spots and bike tracks fast</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('fishing')">Fishing</button>
+  <button onclick="showPage('biking')">Biking</button>
+  <button onclick="showPage('contact')">Contact</button>
+</nav>
+
+<section id="home" class="active">
+  <h2>Welcome</h2>
+  <p>Choose fishing or biking to find spots near you.</p>
+  <div class="map">Map will show here</div>
+</section>
+
+<section id="fishing">
+  <h2>Fishing Spots 🎣</h2>
+  <p>Find popular fishing locations and fishing shops.</p>
+  <div class="map">Fishing map</div>
+</section>
+
+<section id="biking">
+  <h2>Bike Tracks 🚴</h2>
+  <p>Find bike tracks and bike shops near you.</p>
+  <div class="map">Biking map</div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>Need help or found an issue?</p>
+  <p><strong>Phone:</strong> 0400 123 456</p>
+  <p><strong>Email:</strong> support@trackandtackle.com</p>
+</section>
+
+<footer>
+  <p>© Track & Tackle</p>
+</footer>
+
+<script>
+  function showPage(pageId) {
+    const sections = document.querySelectorAll("section");
+    sections.forEach(section => section.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+  }
+</script>
+
+</body>
+</html>
